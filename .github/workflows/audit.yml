@@ -23,6 +23,6 @@ jobs:
         run: "npm run format:fix"
       - name: "build"
         run: "npm run build"
-      - uses: ChromeQ/commit@v2.0.0
+      - uses: stefanzweifel/git-auto-commit-action@v7.1.0
         with:
-          commit-message: "fix lint, formatting and create build"
+          commit_message: "fix lint, formatting and create build"
