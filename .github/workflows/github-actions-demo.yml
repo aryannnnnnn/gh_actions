@@ -20,4 +20,4 @@ jobs:
         with:
           node-version: '20'
       - run: npm i -g bats
-      - run: bata -v
+      - run: bats -v
