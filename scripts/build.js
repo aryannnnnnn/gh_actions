@@ -14,10 +14,7 @@ const manifest = {
   commit: process.env.GIT_COMMIT || 'unknown',
 };
 
-fs.writeFileSync(
-  path.join(distDir, 'manifest.json'),
-  JSON.stringify(manifest, null, 2)
-);
+fs.writeFileSync(path.join(distDir, 'manifest.json'), JSON.stringify(manifest, null, 2));
 
 // eslint-disable-next-line no-console
 console.log('Build complete:', manifest);

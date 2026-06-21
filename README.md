@@ -8,13 +8,13 @@ you write the workflows yourself.
 
 A tiny REST API with an in-memory todo list:
 
-| Method | Route        | Description                       |
-| ------ | ------------ | --------------------------------- |
-| GET    | `/`          | Greeting                          |
-| GET    | `/health`    | Health check (used by Docker)     |
-| GET    | `/version`   | Reports version + git commit      |
-| GET    | `/todos`     | List todos                        |
-| POST   | `/todos`     | Create a todo (`{ "title": "" }`) |
+| Method | Route      | Description                       |
+| ------ | ---------- | --------------------------------- |
+| GET    | `/`        | Greeting                          |
+| GET    | `/health`  | Health check (used by Docker)     |
+| GET    | `/version` | Reports version + git commit      |
+| GET    | `/todos`   | List todos                        |
+| POST   | `/todos`   | Create a todo (`{ "title": "" }`) |
 
 ## Run it locally
 
@@ -57,4 +57,4 @@ can wire readiness probes. `node:20` is the supported runtime (`engines` in
 - A **Docker publish** workflow: build and push to Docker Hub on `main` and on version tags (use repo **secrets**).
 - A **release** workflow: create a GitHub Release on `v*.*.*` tags.
 - A **deploy** workflow using **environments** + approval gates.
-- Extras: CodeQL scanning, `dependabot.yml`, a scheduled (`cron`) job, multi-platform images. 
+- Extras: CodeQL scanning, `dependabot.yml`, a scheduled (`cron`) job, multi-platform images.
