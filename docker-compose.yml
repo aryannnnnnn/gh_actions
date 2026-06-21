@@ -1,0 +1,12 @@
+# Local convenience: `docker compose up --build`
+services:
+  app:
+    build:
+      context: .
+      args:
+        APP_VERSION: local
+        GIT_COMMIT: local
+    ports:
+      - '3000:3000'
+    environment:
+      - PORT=3000

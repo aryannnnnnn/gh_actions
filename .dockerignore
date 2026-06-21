@@ -1,0 +1,14 @@
+node_modules
+npm-debug.log
+.git
+.github
+.gitignore
+test
+coverage
+*.md
+.eslintrc*
+eslint.config.js
+.prettierrc*
+.dockerignore
+Dockerfile
+docker-compose.yml
