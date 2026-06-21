@@ -1,6 +1,6 @@
 name: audit latest changes
 permissions: 
-  contents: read
+  contents: write
 run-name: audit for ${{ github.sha }}
 on: push
 jobs:
@@ -17,23 +17,12 @@ jobs:
         run: "npm ci"
       - name: "run tests"
         run: "npm run test"
-      - name: "run linter"
-        id: "linter"
-        continue-on-error: true
-        run: |
-          linter_output=$(npm run lint)
-          echo $linter_output >> $GITHUB_OUTPUT
-      - name: "lint fix if error found"
-        if: ${{ steps.linter.outcome == 'failure' || contains(steps.linter.outputs.linter_output, 'warn') || contains(steps.linter.outputs.linter_output, 'error') }}
+      - name: "lint fix"
         run: "npm run lint:fix"
-      - name: "check format"
-        id: "format"
-        continue-on-error: true
-        run: |
-          linter_output=$(npm run format)
-          echo $format_output >> $GITHUB_OUTPUT
-      - name: "format if not formated"
-        if: ${{ steps.format.outcome == 'failure' || contains(steps.format.outputs.format_output, 'warn') || contains(steps.format.outputs.format_output, 'error') }}
+      - name: "format"
         run: "npm run format:fix"
       - name: "build"
         run: "npm run build"
+      - uses: ChromeQ/commit@v2.0.0
+        with:
+          commit-message: "fix lint, formatting and create build"
