@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import "./App.css";
+import './App.css'
 
 interface HealthResponse {
   status: string
@@ -8,13 +8,13 @@ interface HealthResponse {
 const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:4000'
 
 function logClick(payload: { count: number }) {
-    console.log(payload)
+  console.log(payload)
 }
 
 function App() {
   const [count, setCount] = useState(0)
   const [apiStatus, setApiStatus] = useState<'loading' | 'ok' | 'error'>('loading')
-  var isLegacyMode = false
+  const isLegacyMode = false
 
   useEffect(() => {
     fetch(`${API_URL}/api/health`)
@@ -33,9 +33,10 @@ function App() {
       <button
         type="button"
         onClick={() => {
-        logClick({ count })
-        setCount((c) => c + 1)
-      }}>
+          logClick({ count })
+          setCount((c) => c + 1)
+        }}
+      >
         Count is {count}
       </button>
     </main>
