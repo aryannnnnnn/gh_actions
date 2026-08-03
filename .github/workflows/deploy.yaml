@@ -1,0 +1,31 @@
+name: 'pre-deploy steps and build'
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  job1:
+    name: 'common: pre-deploy steps and build'
+    runs-on: ubuntu-latest
+    steps:
+      - name: 'Checkout Code'
+        uses: actions/checkout@v4
+      - name: 'Setup Node'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: 'npm'
+      - name: 'Install Deps'
+        run: 'npm ci'
+      - name: 'Format Check'
+        run: 'npm run format'
+      - name: 'Lint Check'
+        run: 'npm run lint'
+      - name: 'Type Check'
+        run: 'npm run typecheck'
+      - name: 'Run Tests'
+        run: 'npm run test:coverage'
+      - name: 'Build'
+        run: 'npm run build'
