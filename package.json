@@ -1,0 +1,29 @@
+{
+  "name": "fullstack-ci-playground",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Fullstack (React + Express) monorepo for learning CI/CD with GitHub Actions.",
+  "workspaces": [
+    "fe",
+    "be"
+  ],
+  "scripts": {
+    "dev:fe": "npm run dev -w fe",
+    "dev:be": "npm run dev -w be",
+    "lint": "npm run lint --workspaces --if-present",
+    "lint:fix": "npm run lint:fix --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "test:coverage": "npm run test:coverage --workspaces --if-present",
+    "build": "npm run build --workspaces --if-present",
+    "format": "prettier --check .",
+    "format:fix": "prettier --write ."
+  },
+  "devDependencies": {
+    "prettier": "^3.4.2",
+    "vitest": "^4.1.10"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
